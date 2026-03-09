@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIT – Examination Results Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a2463;
+    --royal: #1a56bb;
+    --sky: #3a86d4;
+    --light-blue: #daeaf7;
+    --gold: #c8943a;
+    --white: #ffffff;
+    --off-white: #f4f7fc;
+    --text: #1a1a2e;
+    --muted: #5a6a82;
+    --border: #c0d4ec;
+    --pass: #1a7a3a;
+    --fail: #c0392b;
+    --shadow: 0 4px 24px rgba(10,36,99,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── MAIN PORTAL PAGE ── */
+  #page-main { display: block; }
+  #page-form { display: none; }
+  #page-result { display: none; }
+
+  /* TOP STRIP */
+  .top-strip {
+    background: var(--navy);
+    color: #b8d0f0;
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    padding: 5px 0;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #0a2463 0%, #1a4fa8 60%, #1a56bb 100%);
+    color: white;
+    padding: 0;
+    box-shadow: 0 3px 16px rgba(10,36,99,0.25);
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 24px 18px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .header-logo {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+  .header-logo svg { width: 60px; height: 60px; }
+  .header-text { flex: 1; }
+  .header-text h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .header-text .sub1 {
+    font-size: 13px;
+    margin-top: 3px;
+    color: #b8d4f4;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .header-text .sub2 {
+    font-size: 13.5px;
+    margin-top: 6px;
+    color: #fde68a;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .header-text .sub3 {
+    font-size: 15px;
+    margin-top: 4px;
+    color: #e0f0ff;
+    font-weight: 600;
+    font-family: 'EB Garamond', serif;
+  }
+
+  /* NAV BAR */
+  .nav-bar {
+    background: #0d2f70;
+    border-top: 2px solid var(--gold);
+  }
+  .nav-bar ul {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    list-style: none;
+    padding: 0 24px;
+  }
+  .nav-bar ul li a {
+    display: block;
+    color: #c8dff8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    letter-spacing: 0.02em;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-bar ul li a:hover, .nav-bar ul li a.active {
+    color: #fde68a;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+  }
+
+  /* NOTICE BOARD */
+  .notice-board {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .section-title {
+    background: linear-gradient(90deg, var(--navy), var(--royal));
+    color: white;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 14px;
+    background: var(--gold);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .notice-list { padding: 6px 0; }
+  .notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #eef3fa;
+    transition: background 0.15s;
+  }
+  .notice-item:hover { background: #f4f8fd; }
+  .notice-item:last-child { border-bottom: none; }
+  .notice-badge {
+    background: var(--royal);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .notice-badge.new { background: #d63031; }
+  .notice-badge.imp { background: var(--gold); }
+  .notice-item-text { font-size: 13px; color: #2a3a5a; line-height: 1.5; }
+  .notice-item-text a {
+    color: var(--royal);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .notice-item-text a:hover { text-decoration: underline; }
+  .notice-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* RESULT LINK CARD */
+  .result-link-card {
+    background: linear-gradient(135deg, #0a2463, #1a56bb);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .result-link-card::before {
+    content: '🎓';
+    position: absolute;
+    right: 16px; top: 14px;
+    font-size: 36px;
+    opacity: 0.18;
+  }
+  .result-link-card h3 {
+    color: #fde68a;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 8px;
+  }
+  .result-link-card p {
+    color: #c8e0f8;
+    font-size: 13px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .result-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, transform 0.15s;
+    letter-spacing: 0.01em;
+    animation: pulse-btn 2s infinite;
+  }
+  @keyframes pulse-btn {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 0 7px rgba(255,255,255,0); }
+  }
+  .result-link-btn:hover { background: #fde68a; transform: translateY(-1px); }
+  .arrow-icon { font-size: 15px; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .sidebar-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .sidebar-card .section-title { font-size: 12px; }
+  .sidebar-links { padding: 6px 0; }
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: #2a3a5a;
+    border-bottom: 1px solid #eef3fa;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sidebar-link:hover { background: var(--light-blue); color: var(--royal); }
+  .sidebar-link::before { content: '›'; color: var(--royal); font-weight: 700; font-size: 15px; }
+  .sidebar-link:last-child { border-bottom: none; }
+
+  .acad-info { padding: 14px 16px; }
+  .acad-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #dde8f5; font-size: 12.5px; }
+  .acad-row:last-child { border-bottom: none; }
+  .acad-label { color: var(--muted); font-weight: 600; }
+  .acad-val { color: var(--navy); font-weight: 700; }
+
+  /* FOOTER */
+  .site-footer {
+    background: #0a2463;
+    color: #7a9ec8;
+    padding: 18px 24px;
+    text-align: center;
+    font-size: 12px;
+    border-top: 3px solid var(--gold);
+    margin-top: 10px;
+  }
+  .site-footer strong { color: #c8dff8; }
+
+  /* ══════════════════════════════════════════════
+     FORM PAGE
+  ══════════════════════════════════════════════ */
+  .form-page-wrap {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background: linear-gradient(160deg, #daeaf7 0%, #f4f7fc 60%, #e8eef8 100%);
+  }
+
+  .form-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 8px 40px rgba(10,36,99,0.14);
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+  }
+  .form-header {
+    background: linear-gradient(135deg, #0a2463, #1a56bb);
+    padding: 24px 28px;
+    color: white;
+    text-align: center;
+  }
+  .form-header h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .form-header p { font-size: 13px; color: #b8d4f4; }
+  .form-divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), #f0c060, var(--gold));
+  }
+  .form-body { padding: 28px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14.5px;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #f8fbff;
+    outline: none;
+  }
+  .form-group input:focus {
+    border-color: var(--royal);
+    box-shadow: 0 0 0 3px rgba(26,86,187,0.12);
+    background: white;
+  }
+  .form-group input.error {
+    border-color: var(--fail);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.10);
+  }
+  .error-msg {
+    color: var(--fail);
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+  .error-msg.show { display: flex; }
+  .format-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0a2463, #1a56bb);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 6px;
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--royal);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  /* ══════════════════════════════════════════════
+     LOADING
+  ══════════════════════════════════════════════ */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,36,99,0.85);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    backdrop-filter: blur(4px);
+  }
+  .loading-overlay.show { display: flex; }
+  .loading-spinner {
+    width: 54px; height: 54px;
+    border: 5px solid rgba(255,255,255,0.2);
+    border-top-color: #fde68a;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 22px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #c8e0f8;
+    text-align: center;
+    max-width: 320px;
+    line-height: 1.6;
+  }
+  .loading-dots span {
+    animation: blink 1.4s infinite;
+    font-size: 20px;
+    color: #fde68a;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100% { opacity: 0; } 40% { opacity: 1; } }
+
+  /* ══════════════════════════════════════════════
+     RESULT PAGE
+  ══════════════════════════════════════════════ */
+  .result-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+  }
+
+  .result-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 6px 32px rgba(10,36,99,0.12);
+    overflow: hidden;
+  }
+
+  .result-card-header {
+    background: linear-gradient(135deg, #0a2463, #1a56bb);
+    padding: 24px 28px 20px;
+    color: white;
+    text-align: center;
+    position: relative;
+  }
+  .result-card-header h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .result-card-header p { font-size: 13px; color: #b8d4f4; margin-top: 4px; }
+  .gold-bar { height: 3px; background: linear-gradient(90deg, var(--gold), #f0c060, var(--gold)); }
+
+  .result-body { padding: 26px 28px; position: relative; overflow: hidden; }
+
+  /* WATERMARK */
+  .watermark {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-family: 'EB Garamond', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: rgba(10,36,99,0.045);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .result-content { position: relative; z-index: 1; }
+
+  /* STUDENT INFO */
+  .student-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+  }
+  .si-row {
+    display: contents;
+  }
+  .si-label {
+    background: #f0f5fc;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .si-val {
+    color: var(--navy);
+    font-weight: 600;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .si-label:nth-last-child(-n+2) { border-bottom: none; }
+  .si-val:nth-last-child(-n+1) { border-bottom: none; }
+
+  /* MARKS TABLE */
+  .marks-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .marks-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .marks-table-wrap { overflow-x: auto; }
+  .marks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .marks-table thead tr {
+    background: linear-gradient(90deg, #0a2463, #1a4fa8);
+    color: white;
+  }
+  .marks-table thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marks-table thead th:nth-child(2),
+  .marks-table thead th:nth-child(3) { text-align: center; }
+  .marks-table tbody tr { border-bottom: 1px solid #eef3fa; transition: background 0.12s; }
+  .marks-table tbody tr:hover { background: #f4f8fd; }
+  .marks-table tbody tr:last-child { border-bottom: none; }
+  .marks-table tbody td {
+    padding: 11px 14px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .marks-table tbody td:nth-child(1) { color: #1a2a44; font-weight: 500; }
+  .marks-table tbody td:nth-child(2) { text-align: center; font-weight: 700; color: var(--navy); }
+  .marks-table tbody td:nth-child(3) { text-align: center; }
+
+  .badge-pass {
+    display: inline-block;
+    background: #e6f4ec;
+    color: var(--pass);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    border: 1px solid #a8d8b8;
+  }
+  .badge-fail {
+    display: inline-block;
+    background: #fbeaea;
+    color: var(--fail);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    border: 1px solid #e8b4b0;
+  }
+
+  /* SUMMARY ROW */
+  .summary-strip {
+    background: #f0f5fc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .summary-item { font-size: 13px; }
+  .summary-item .s-label { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .summary-item .s-val { color: var(--navy); font-weight: 700; font-size: 17px; margin-top: 1px; }
+  .overall-result-badge {
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .overall-pass { background: #1a7a3a; color: white; }
+  .overall-fail { background: var(--fail); color: white; }
+
+  /* NOTE */
+  .result-note {
+    margin-top: 18px;
+    background: #fff8e6;
+    border-left: 4px solid var(--gold);
+    padding: 11px 14px;
+    font-size: 12.5px;
+    color: #6b4a00;
+    line-height: 1.6;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* DOWNLOAD BUTTON */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #0a2463, #1a56bb);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .download-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .download-btn svg { width: 16px; height: 16px; }
+
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 18px;
+    margin-left: 10px;
+    transition: background 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .print-btn:hover { background: var(--light-blue); }
+
+  .result-actions { display: flex; flex-wrap: wrap; gap: 0; align-items: center; }
+
+  /* CHECK ANOTHER */
+  .check-another {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--royal);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 18px;
+    margin-left: 14px;
+    text-decoration: none;
+    border: none;
+    background: none;
+    font-family: 'Source Sans 3', sans-serif;
+    padding: 0;
+  }
+  .check-another:hover { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .main-content { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .header-inner { gap: 14px; }
+    .header-text h1 { font-size: 18px; }
+    .student-info-grid { grid-template-columns: 1fr; }
+    .si-label { border-right: none; }
+    .si-label:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .si-val:nth-last-child(-n+1) { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║         MAIN PORTAL PAGE                ║
+     ╚══════════════════════════════════════════╝ -->
+<div id="page-main">
+  <div class="top-strip">Bannari Amman Institute of Technology – Autonomous Institution | Affiliated to Anna University, Chennai</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <!-- BIT Emblem SVG approximation -->
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="#0a2463"/>
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#c8943a" stroke-width="1.5"/>
+          <text x="30" y="22" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#fde68a">BIT</text>
+          <text x="30" y="34" text-anchor="middle" font-family="serif" font-size="5.5" fill="#b8d4f4">BANNARI AMMAN</text>
+          <text x="30" y="41" text-anchor="middle" font-family="serif" font-size="5" fill="#b8d4f4">INSTITUTE OF</text>
+          <text x="30" y="47" text-anchor="middle" font-family="serif" font-size="5" fill="#b8d4f4">TECHNOLOGY</text>
+          <path d="M14 28 Q30 18 46 28" fill="none" stroke="#c8943a" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>Bannari Amman Institute of Technology</h1>
+        <div class="sub1">Sathyamangalam – 638401, Erode District, Tamil Nadu &nbsp;|&nbsp; An Autonomous Institution</div>
+        <div class="sub2">Office of the Controller of Examinations</div>
+        <div class="sub3">BIT I Year Semester 1 Examination Results &nbsp;—&nbsp; Academic Year 2025 – 2029</div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Examination</a></li>
+        <li><a href="#">Results</a></li>
+        <li><a href="#">Time Table</a></li>
+        <li><a href="#">Hall Ticket</a></li>
+        <li><a href="#">Revaluation</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div>
+      <!-- RESULT LINK CARD -->
+      <div class="result-link-card">
+        <h3>📋 Examination Results Published</h3>
+        <p>BIT I Year Semester 1 Examination Results for Academic Year 2025–2029 are now available. Students can check their results using the link below.</p>
+        <button class="result-link-btn" onclick="openFormPage()">
+          <span>BIT I Year Semester 1 Result – Click Here</span>
+          <span class="arrow-icon">→</span>
+        </button>
+      </div>
+
+      <!-- NOTICE BOARD -->
+      <div class="notice-board">
+        <div class="section-title">Latest Announcements</div>
+        <div class="notice-list">
+          <div class="notice-item">
+            <span class="notice-badge new">NEW</span>
+            <div>
+              <div class="notice-item-text"><a href="#" onclick="openFormPage(); return false;">BIT I Year Semester 1 Result – Click Here</a></div>
+              <div class="notice-date">Published: 08 March 2026</div>
+            </div>
+          </div>
+          <div class="notice-item">
+            <span class="notice-badge imp">IMP</span>
+            <div>
+              <div class="notice-item-text">Original Marksheets will be distributed at respective department offices from 15 March 2026 onwards.</div>
+              <div class="notice-date">Published: 07 March 2026</div>
+            </div>
+          </div>
+          <div class="notice-item">
+            <span class="notice-badge" style="background:#1a7a3a">INFO</span>
+            <div>
+              <div class="notice-item-text">Revaluation / Retotalling application window opens on 18 March 2026. Apply through the student portal.</div>
+              <div class="notice-date">Published: 07 March 2026</div>
+            </div>
+          </div>
+          <div class="notice-item">
+            <span class="notice-badge">EXAM</span>
+            <div>
+              <div class="notice-item-text">II Semester Time Table for I Year students will be released shortly. Stay tuned to the official portal.</div>
+              <div class="notice-date">Published: 05 March 2026</div>
+            </div>
+          </div>
+          <div class="notice-item">
+            <span class="notice-badge">HALL</span>
+            <div>
+              <div class="notice-item-text">Hall Tickets for Arrear Examinations (April 2026) are available for download from the examination portal.</div>
+              <div class="notice-date">Published: 01 March 2026</div>
+            </div>
+          </div>
+          <div class="notice-item">
+            <span class="notice-badge imp">IMP</span>
+            <div>
+              <div class="notice-item-text">Students with academic dues are requested to clear dues immediately at the accounts section to avoid holds.</div>
+              <div class="notice-date">Published: 25 February 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="section-title">Quick Links</div>
+        <div class="sidebar-links">
+          <a class="sidebar-link" href="#" onclick="openFormPage(); return false;">I Year Sem 1 Results</a>
+          <a class="sidebar-link" href="#">II Year Sem 3 Results</a>
+          <a class="sidebar-link" href="#">Hall Ticket Download</a>
+          <a class="sidebar-link" href="#">Internal Marks</a>
+          <a class="sidebar-link" href="#">Revaluation Apply</a>
+          <a class="sidebar-link" href="#">Grade Card Download</a>
+          <a class="sidebar-link" href="#">Arrear Details</a>
+          <a class="sidebar-link" href="#">Certificate Verification</a>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="section-title">Academic Info</div>
+        <div class="acad-info">
+          <div class="acad-row"><span class="acad-label">Batch</span><span class="acad-val">2025–2029</span></div>
+          <div class="acad-row"><span class="acad-label">Semester</span><span class="acad-val">I (Odd)</span></div>
+          <div class="acad-row"><span class="acad-label">Exam Month</span><span class="acad-val">Nov / Dec 2025</span></div>
+          <div class="acad-row"><span class="acad-label">Results</span><span class="acad-val" style="color:var(--pass)">Published</span></div>
+          <div class="acad-row"><span class="acad-label">Reval Starts</span><span class="acad-val">18 Mar 2026</span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="section-title">Contact – CoE Office</div>
+        <div class="acad-info" style="font-size:12.5px; color:#2a3a5a; line-height:1.8;">
+          <div>📞 &nbsp;04295 – 226000</div>
+          <div>📧 &nbsp;coe@bitsathy.ac.in</div>
+          <div>🕐 &nbsp;Mon–Sat: 9:00 AM – 5:00 PM</div>
+          <div style="margin-top:6px; color:var(--muted);">Bannari Amman Institute of Technology, Sathyamangalam – 638401</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Bannari Amman Institute of Technology</strong> &nbsp;|&nbsp; Office of Controller of Examinations &nbsp;|&nbsp; Sathyamangalam – 638401, Erode District, Tamil Nadu<br>
+    <span style="font-size:11px; margin-top:4px; display:block;">© 2026 BIT. All rights reserved. &nbsp;|&nbsp; Designed &amp; Maintained by IT Division</span>
+  </footer>
+</div>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║           FORM PAGE                     ║
+     ╚══════════════════════════════════════════╝ -->
+<div id="page-form">
+  <!-- Reuse header -->
+  <div class="top-strip">Bannari Amman Institute of Technology – Autonomous Institution | Affiliated to Anna University, Chennai</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="#0a2463"/>
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#c8943a" stroke-width="1.5"/>
+          <text x="30" y="22" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#fde68a">BIT</text>
+          <text x="30" y="34" text-anchor="middle" font-family="serif" font-size="5.5" fill="#b8d4f4">BANNARI AMMAN</text>
+          <text x="30" y="41" text-anchor="middle" font-family="serif" font-size="5" fill="#b8d4f4">INSTITUTE OF</text>
+          <text x="30" y="47" text-anchor="middle" font-family="serif" font-size="5" fill="#b8d4f4">TECHNOLOGY</text>
+          <path d="M14 28 Q30 18 46 28" fill="none" stroke="#c8943a" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>Bannari Amman Institute of Technology</h1>
+        <div class="sub1">Sathyamangalam – 638401, Erode District, Tamil Nadu &nbsp;|&nbsp; An Autonomous Institution</div>
+        <div class="sub2">Office of the Controller of Examinations</div>
+        <div class="sub3">BIT I Year Semester 1 Examination Results &nbsp;—&nbsp; Academic Year 2025 – 2029</div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="#" onclick="showPage('main'); return false;">Home</a></li>
+        <li><a href="#">Examination</a></li>
+        <li><a href="#" class="active">Results</a></li>
+        <li><a href="#">Time Table</a></li>
+        <li><a href="#">Hall Ticket</a></li>
+        <li><a href="#">Revaluation</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="form-page-wrap">
+    <div class="form-card">
+      <div class="form-header">
+        <h2>Semester Examination Result Portal</h2>
+        <p>I Year &nbsp;|&nbsp; Semester 1 &nbsp;|&nbsp; Academic Year 2025 – 2029</p>
+      </div>
+      <div class="form-divider"></div>
+      <div class="form-body">
+        <div class="form-group">
+          <label for="inp-name">Student Name</label>
+          <input type="text" id="inp-name" placeholder="Enter your full name" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="inp-reg">Register Number</label>
+          <input type="text" id="inp-reg" placeholder="7376252CS101" autocomplete="off" maxlength="12">
+          <div class="format-hint">Format: 7376252 + 2 Capital Letters + 3 Digits &nbsp;(e.g., 7376252CS101)</div>
+          <div class="error-msg" id="reg-error">
+            <span>⚠</span> Invalid Register Number Format
+          </div>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">🔍 &nbsp;Show Result</button>
+      </div>
+    </div>
+    <a class="back-link" onclick="showPage('main')">← Back to Portal Home</a>
+  </div>
+
+  <footer class="site-footer">
+    <strong>Bannari Amman Institute of Technology</strong> &nbsp;|&nbsp; Office of Controller of Examinations &nbsp;|&nbsp; Sathyamangalam – 638401, Erode District, Tamil Nadu
+  </footer>
+</div>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║           RESULT PAGE                   ║
+     ╚══════════════════════════════════════════╝ -->
+<div id="page-result">
+  <div class="top-strip">Bannari Amman Institute of Technology – Autonomous Institution | Affiliated to Anna University, Chennai</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="#0a2463"/>
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#c8943a" stroke-width="1.5"/>
+          <text x="30" y="22" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#fde68a">BIT</text>
+          <text x="30" y="34" text-anchor="middle" font-family="serif" font-size="5.5" fill="#b8d4f4">BANNARI AMMAN</text>
+          <text x="30" y="41" text-anchor="middle" font-family="serif" font-size="5" fill="#b8d4f4">INSTITUTE OF</text>
+          <text x="30" y="47" text-anchor="middle" font-family="serif" font-size="5" fill="#b8d4f4">TECHNOLOGY</text>
+          <path d="M14 28 Q30 18 46 28" fill="none" stroke="#c8943a" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>Bannari Amman Institute of Technology</h1>
+        <div class="sub1">Sathyamangalam – 638401, Erode District, Tamil Nadu &nbsp;|&nbsp; An Autonomous Institution</div>
+        <div class="sub2">Office of the Controller of Examinations</div>
+        <div class="sub3">BIT I Year Semester 1 Examination Results &nbsp;—&nbsp; Academic Year 2025 – 2029</div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="#" onclick="showPage('main'); return false;">Home</a></li>
+        <li><a href="#">Examination</a></li>
+        <li><a href="#" class="active">Results</a></li>
+        <li><a href="#">Time Table</a></li>
+        <li><a href="#">Hall Ticket</a></li>
+        <li><a href="#">Revaluation</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="result-card-header">
+        <h2>Semester Examination Result</h2>
+        <p>I Year &nbsp;|&nbsp; Semester 1 &nbsp;|&nbsp; Examination – November / December 2025</p>
+      </div>
+      <div class="gold-bar"></div>
+      <div class="result-body">
+        <div class="watermark">BIT PROVISIONAL</div>
+        <div class="result-content">
+
+          <div class="marks-section-title">Student Information</div>
+          <div class="student-info-grid" id="student-info-grid">
+            <!-- filled by JS -->
+          </div>
+
+          <div class="marks-section-title" style="margin-top:22px;">Subject-wise Marks</div>
+          <div class="marks-table-wrap">
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Marks (out of 100)</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="marks-tbody">
+                <!-- filled by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="summary-strip" id="summary-strip">
+            <!-- filled by JS -->
+          </div>
+
+          <div class="result-note">
+            ℹ️ &nbsp;<strong>Note:</strong> This is a <strong>provisional result</strong>. The original marksheet will be issued by the institution after verification. Results are subject to the approval of the Board of Examination. For discrepancies, contact the Office of the Controller of Examinations within 15 days of result publication.
+          </div>
+
+          <div class="result-actions">
+            <button class="download-btn" onclick="fakeDownload()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Marksheet (PDF)
+            </button>
+            <button class="print-btn" onclick="window.print()">🖨 &nbsp;Print</button>
+            <button class="check-another" onclick="showPage('form')">↩ Check Another Result</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <strong>Bannari Amman Institute of Technology</strong> &nbsp;|&nbsp; Office of Controller of Examinations &nbsp;|&nbsp; Sathyamangalam – 638401, Erode District, Tamil Nadu<br>
+    <span style="font-size:11px; margin-top:4px; display:block;">© 2026 BIT. All rights reserved.</span>
+  </footer>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Fetching Result From Examination Server... Please Wait</div>
+  <div class="loading-dots" style="margin-top:10px;">
+    <span>•</span><span>•</span><span>•</span>
+  </div>
+</div>
+
+<script>
+  // ── PAGE NAVIGATION ──────────────────────────────────────────────
+  function showPage(page) {
+    document.getElementById('page-main').style.display   = page === 'main'   ? 'block' : 'none';
+    document.getElementById('page-form').style.display   = page === 'form'   ? 'block' : 'none';
+    document.getElementById('page-result').style.display = page === 'result' ? 'block' : 'none';
+    window.scrollTo(0, 0);
+  }
+
+  function openFormPage() {
+    document.getElementById('inp-name').value = '';
+    document.getElementById('inp-reg').value  = '';
+    document.getElementById('reg-error').classList.remove('show');
+    document.getElementById('inp-reg').classList.remove('error');
+    showPage('form');
+  }
+
+  // ── FORM VALIDATION & SUBMISSION ────────────────────────────────
+  const REG_PATTERN = /^7376252[A-Z]{2}[0-9]{3}$/;
+
+  function submitForm() {
+    const name = document.getElementById('inp-name').value.trim();
+    const reg  = document.getElementById('inp-reg').value.trim();
+    const errEl = document.getElementById('reg-error');
+    const regInp = document.getElementById('inp-reg');
+
+    regInp.classList.remove('error');
+    errEl.classList.remove('show');
+
+    if (!name) {
+      document.getElementById('inp-name').focus();
+      document.getElementById('inp-name').style.borderColor = '#c0392b';
+      setTimeout(() => document.getElementById('inp-name').style.borderColor = '', 2000);
+      return;
+    }
+
+    if (!REG_PATTERN.test(reg)) {
+      regInp.classList.add('error');
+      errEl.classList.add('show');
+      regInp.focus();
+      return;
+    }
+
+    // Show loading
+    document.getElementById('loading-overlay').classList.add('show');
+
+    setTimeout(() => {
+      document.getElementById('loading-overlay').classList.remove('show');
+      buildResult(name, reg);
+      showPage('result');
+    }, 3000);
+  }
+
+  // ── DETERMINISTIC SEEDED RNG ─────────────────────────────────────
+  function seededRng(seed) {
+    let s = seed;
+    return function() {
+      s = (s * 1664525 + 1013904223) & 0xffffffff;
+      return (s >>> 0) / 0xffffffff;
+    };
+  }
+
+  function stringToSeed(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+    }
+    return Math.abs(h);
+  }
+
+  // ── DEPARTMENT MAPPING ───────────────────────────────────────────
+  const deptMap = {
+    'CS': { name: 'Computer Science and Engineering', prog: 'B.Tech' },
+    'IT': { name: 'Information Technology',            prog: 'B.Tech' },
+    'EC': { name: 'Electronics and Communication Engineering', prog: 'B.E' },
+    'EE': { name: 'Electrical and Electronics Engineering',    prog: 'B.E' },
+    'ME': { name: 'Mechanical Engineering',            prog: 'B.E' },
+    'CE': { name: 'Civil Engineering',                 prog: 'B.E' },
+    'CH': { name: 'Chemical Engineering',              prog: 'B.E' },
+    'AI': { name: 'Artificial Intelligence and Data Science', prog: 'B.Tech' },
+  };
+
+  function getDept(reg) {
+    const code = reg.slice(7, 9);
+    return deptMap[code] || { name: 'Computer Science and Engineering', prog: 'B.Tech' };
+  }
+
+  // ── MARKS GENERATION ────────────────────────────────────────────
+  const subjects = [
+    'Heritage of Tamil',
+    'Foundational English',
+    'Startup Management',
+    'Engineering Mathematics',
+    'Engineering Physics',
+    'Basics of Electronics Engineering',
+    'Engineering Chemistry',
+    'Fundamentals of Computing'
+  ];
+
+  function generateMarks(reg) {
+    const rng = seededRng(stringToSeed(reg));
+    const marks = [];
+
+    // Decide if one fail should appear (~35% chance)
+    const hasOneFail = rng() < 0.35;
+    const failIndex  = hasOneFail ? Math.floor(rng() * subjects.length) : -1;
+
+    for (let i = 0; i < subjects.length; i++) {
+      let m;
+      const r = rng();
+      if (i === failIndex) {
+        // Fail: 30–49
+        m = Math.floor(rng() * 20) + 30;
+      } else if (r < 0.65) {
+        // Most common: 60–90
+        m = Math.floor(rng() * 31) + 60;
+      } else if (r < 0.88) {
+        // Sometimes: 50–59
+        m = Math.floor(rng() * 10) + 50;
+      } else {
+        // Rarely below 50 but no fail index active
+        m = Math.floor(rng() * 10) + 40;
+      }
+      marks.push(m);
+    }
+    return marks;
+  }
+
+  // ── BUILD RESULT PAGE ────────────────────────────────────────────
+  function buildResult(name, reg) {
+    const dept  = getDept(reg);
+    const marks = generateMarks(reg);
+    const total = marks.reduce((a, b) => a + b, 0);
+    const pct   = (total / 800 * 100).toFixed(2);
+    const anyFail = marks.some(m => m < 50);
+
+    // Student info grid
+    const siGrid = document.getElementById('student-info-grid');
+    const infoRows = [
+      ['Student Name',   name],
+      ['Register Number', reg],
+      ['Programme',       dept.prog],
+      ['Department',      dept.name],
+      ['Semester',        'I (Odd Semester)'],
+      ['Academic Year',   '2025 – 2029'],
+      ['Exam Month',      'November / December 2025'],
+      ['Result Status',   anyFail
+        ? '<span style="color:var(--fail);font-weight:700;">RESULT WITHHELD (Arrear)</span>'
+        : '<span style="color:var(--pass);font-weight:700;">PASS</span>'],
+    ];
+    siGrid.innerHTML = infoRows.map(([l, v]) =>
+      `<div class="si-label">${l}</div><div class="si-val">${v}</div>`
+    ).join('');
+
+    // Marks table
+    const tbody = document.getElementById('marks-tbody');
+    tbody.innerHTML = subjects.map((sub, i) => {
+      const m = marks[i];
+      const pass = m >= 50;
+      return `<tr>
+        <td>${sub}</td>
+        <td>${m}</td>
+        <td><span class="${pass ? 'badge-pass' : 'badge-fail'}">${pass ? 'PASS' : 'FAIL'}</span></td>
+      </tr>`;
+    }).join('');
+
+    // Summary
+    const strip = document.getElementById('summary-strip');
+    const grade = pct >= 90 ? 'O' : pct >= 80 ? 'A+' : pct >= 70 ? 'A' : pct >= 60 ? 'B+' : pct >= 50 ? 'B' : 'F';
+    strip.innerHTML = `
+      <div class="summary-item">
+        <div class="s-label">Total Marks</div>
+        <div class="s-val">${total} / 800</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">Percentage</div>
+        <div class="s-val">${pct}%</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">Grade</div>
+        <div class="s-val">${anyFail ? '—' : grade}</div>
+      </div>
+      <div>
+        <span class="overall-result-badge ${anyFail ? 'overall-fail' : 'overall-pass'}">
+          ${anyFail ? '✗ &nbsp;FAIL' : '✔ &nbsp;PASS'}
+        </span>
+      </div>`;
+  }
+
+  // ── FAKE DOWNLOAD ─────────────────────────────────────────────────
+  function fakeDownload() {
+    const btn = event.currentTarget;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '⏳ &nbsp;Preparing Document...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '✔ &nbsp;Ready – Opening...';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+        alert('Download service is currently available only on the official BIT campus network.\n\nPlease visit the College campus or contact the Controller of Examinations office for a printed copy.');
+      }, 900);
+    }, 1800);
+  }
+
+  // ── ENTER KEY ON FORM ────────────────────────────────────────────
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && document.getElementById('page-form').style.display !== 'none') {
+      submitForm();
+    }
+  });
+
+  // Auto-uppercase register number input
+  document.getElementById('inp-reg').addEventListener('input', function() {
+    const pos = this.selectionStart;
+    this.value = this.value.toUpperCase();
+    this.setSelectionRange(pos, pos);
+    this.classList.remove('error');
+    document.getElementById('reg-error').classList.remove('show');
+  });
+</script>
+</body>
+</html>
